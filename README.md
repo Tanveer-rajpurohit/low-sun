@@ -3,6 +3,8 @@
 A jet game set inside oil paintings, played in your browser. Four places, each at one hour of
 the day, seen through a 1990s flight-sim screen.
 
+**[Play it now](https://low-sun-game.vercel.app/)**, nothing to install.
+
 ![Shooting down an enemy jet over the autumn hills of Ember Isles](docs/sortie.png)
 
 Built with **Claude Opus 5.6** at medium effort, in Claude Code, from one prompt and one question
@@ -30,7 +32,7 @@ about scope. [How it was made](#how-it-was-made) is below.
 
 ## Play
 
-You need Node 22, [pnpm](https://pnpm.io) and a browser with WebGL2. It was tested in Chrome.
+The quickest way is the [live game](https://low-sun-game.vercel.app/). To run it yourself, you need Node 22, [pnpm](https://pnpm.io) and a browser with WebGL2. It was tested in Chrome.
 
 ```bash
 git clone https://github.com/Tanveer-rajpurohit/low-sun.git
