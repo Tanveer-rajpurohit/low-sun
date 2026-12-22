@@ -1,0 +1,460 @@
+@font-face {
+  font-family: Handjet;
+  src: url("/fonts/handjet.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+:root {
+  --ink: #2a1c3a;
+  --paper: #fff0d6;
+  --line: color-mix(in srgb, var(--paper) 26%, var(--ink));
+  --soft: color-mix(in srgb, var(--paper) 78%, var(--ink));
+  --edge: clamp(16px, 3.4vw, 48px);
+  font:
+    400 18px / 1.35 Handjet,
+    ui-monospace,
+    monospace;
+  font-variation-settings: "ELSH" 2;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+  background: var(--ink);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must beat every display rule below */
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+}
+::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+#stage,
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#stage {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stage canvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  image-rendering: pixelated;
+}
+#hud {
+  pointer-events: none;
+}
+.flying #stage {
+  cursor: none;
+}
+#ui {
+  pointer-events: none;
+}
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+button {
+  pointer-events: auto;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1.17;
+  letter-spacing: inherit;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  padding: 10px 16px;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms,
+    border-color 120ms;
+}
+@media (hover: hover) {
+  button:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+}
+button:active {
+  translate: 0 2px;
+  background: var(--paper);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+h1,
+h2 {
+  font-weight: 500;
+  line-height: 0.86;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 56px;
+}
+
+#loading {
+  display: grid;
+  place-content: center;
+  gap: 16px;
+  background: var(--ink);
+}
+.title {
+  font-size: clamp(72px, 14vw, 128px);
+  line-height: 0.86;
+  font-weight: 500;
+}
+.bar {
+  height: 8px;
+  border: 2px solid var(--line);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--paper);
+  scale: 0 1;
+  transform-origin: left;
+}
+
+#menu {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.wordmark {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--paper);
+}
+.plate {
+  align-self: end;
+  padding: 0 var(--edge) 24px;
+  color: var(--paper);
+}
+.plate h1 {
+  font-size: clamp(64px, 11vw, 128px);
+  margin-left: -4px;
+}
+/* One hard pixel of shade, cut like the letters, keeps type readable on any sky. */
+.wordmark,
+.plate {
+  text-shadow:
+    2px 2px 0 var(--ink),
+    -1px 0 0 var(--ink),
+    0 -1px 0 var(--ink);
+}
+.plate p {
+  font-size: 24px;
+  margin-top: 12px;
+  max-width: 44ch;
+}
+.panel {
+  background: var(--ink);
+  padding: 24px var(--edge) calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: 24px 32px;
+  align-items: stretch;
+}
+.maps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.maps button {
+  border: 0;
+  padding: 6px 12px;
+  margin-left: -12px;
+  min-height: 36px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--soft);
+}
+.maps span {
+  font-size: 18px;
+  align-self: center;
+}
+.maps button[aria-checked="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .maps button:hover {
+    color: var(--ink);
+  }
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.modes button {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  padding: 14px 16px;
+}
+.modes strong {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+}
+.modes span {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.quiet {
+  align-self: end;
+  border-color: transparent;
+  font-size: 18px;
+  padding-inline: 12px;
+}
+
+.centre {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.sheet,
+dialog {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--line);
+  padding: 32px;
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  pointer-events: auto;
+}
+.sheet {
+  display: grid;
+  gap: 12px;
+}
+.sheet h2 {
+  margin-bottom: 12px;
+}
+.figure {
+  font-size: 56px;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+#result-note {
+  margin-bottom: 12px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+#keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  margin-top: 12px;
+}
+#keys dt {
+  color: var(--soft);
+}
+#keys dd {
+  text-align: right;
+}
+
+dialog {
+  margin: auto;
+  max-height: calc(100% - 32px);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+dialog form {
+  display: grid;
+  gap: 20px;
+}
+dialog label {
+  display: grid;
+  gap: 8px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+legend {
+  margin-bottom: 4px;
+}
+fieldset label,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+}
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(var(--line) 0 0) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 28px;
+  background: var(--paper);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--soft);
+  flex: none;
+  cursor: pointer;
+}
+input:checked:is([type="checkbox"], [type="radio"]) {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+#touch {
+  position: fixed;
+  inset: auto 0 0;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 48%;
+}
+.pad.right {
+  justify-content: flex-end;
+}
+.pad button {
+  pointer-events: auto;
+  font-size: 18px;
+  padding: 8px 10px;
+  min-width: 60px;
+  min-height: 48px;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .maps {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+  .maps button {
+    margin-left: 0;
+    padding: 6px 8px;
+    min-height: 44px;
+    align-items: center;
+  }
+  .maps span {
+    display: none;
+  }
+  .modes {
+    gap: 8px;
+  }
+  .modes button {
+    padding: 10px;
+  }
+  .modes strong {
+    font-size: 24px;
+  }
+  .plate {
+    padding-bottom: 16px;
+  }
+  .plate p {
+    font-size: 18px;
+    margin-top: 8px;
+  }
+  .plate h1 {
+    font-size: clamp(56px, 17vw, 96px);
+  }
+  .quiet {
+    justify-self: start;
+    margin-left: -12px;
+  }
+  .sheet,
+  dialog {
+    padding: 20px;
+  }
+}
+@media (max-height: 520px) {
+  .plate h1 {
+    font-size: 56px;
+  }
+  .plate p,
+  .modes button span:first-of-type {
+    display: none;
+  }
+  .panel {
+    grid-template-columns: 1fr 2fr auto;
+    padding-block: 12px;
+  }
+  .maps button {
+    min-height: 32px;
+    padding-block: 2px;
+  }
+  #keys {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  #keys {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:active {
+    translate: none;
+  }
+}
